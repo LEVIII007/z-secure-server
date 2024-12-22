@@ -22,7 +22,7 @@ type Store = {
       
         constructor(options: RedisStoreOptions) {
           this.client = options.client;
-          this.prefix = options.prefix ?? 'rl:';
+          this.prefix = options.prefix ?? 'fw:';
         }
       
         private prefixKey(key: string): string {

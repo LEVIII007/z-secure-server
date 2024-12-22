@@ -113,16 +113,22 @@ export const ProtectionHandler = async (
         //if not found then check in db
         //  if not found then return invalid api key
         let apiKey = await redis.get(`api_key:${key}`);
-         console.log('Fetched API key from Redis:', apiKey);
+            console.log("fetching user key from redis")
+         console.log('Fetched user key from Redis:', apiKey);
 
-        if (!apiKey) {
+        if (!apiKey || apiKey === null) {
+            console.log('API key not found in Redis');
             if(!prisma.$connect){
+                console.log('Connecting to DB');
                 await prisma.$connect();
             }
+            console.log('Fetching API key from DB');
             const apiKeyFromDB = await prisma.apiKey.findUnique({
                 where: { key: key },
                 include: { user: true },
             });
+            console.log('Fetched API key user from DB:', apiKeyFromDB);
+
 
         if (!apiKeyFromDB) {
                 console.log('Invalid API Key');
@@ -136,6 +142,9 @@ export const ProtectionHandler = async (
                     console.log('API key set in Redis:', reply);
                 }
             });
+            console.log("now trying to fetch the key from redis");
+                    const check = await redis.get(`api_key:${key}`);
+                    console.log("checking the key from redis", check);
             
         }
         console.log('API KEY:', apiKey);
@@ -147,7 +156,7 @@ export const ProtectionHandler = async (
 
             if (rateLimiting.rule.algorithm === 'TokenBucketRule') {
                
-                const { refillRate, interval, capacity } = rateLimiting.rule;
+                const { refillRate, capacity } = rateLimiting.rule;
                 result = await tokenBucket({
                     user_ID: userId,
                     refillRate,
