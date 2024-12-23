@@ -1,14 +1,17 @@
 {
-  "name": "z-secure-server",
+  "name": "z-secure-api",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
+    "build": "node init && tsc",
+    "start": "node init && npm run build && node dist/handler.js",
     "watch": "tsc -w",
-    "server": "nodemon dist/index.js",
-    "dev": "concurrently \"npm run watch\" \"npm run server\"",
-    "lint": "eslint 'src/**/*.ts'"
+    "server": "npm run build && nodemon dist/handler.js",
+    "dev": "node init && concurrently \"npm run watch\" \"npm run server\"",
+    "lint": "eslint 'src/**/*.ts'",
+    "deploy": "npm run build && serverless deploy",
+    "offline": "serverless offline",
+    "remove": "serverless remove"
   },
   "keywords": [],
   "author": "",
@@ -37,6 +40,7 @@
     "dotenv": "^16.4.7",
     "express": "^4.19.2",
     "ioredis": "^5.4.1",
-    "prisma": "^6.0.1"
+    "prisma": "^6.0.1",
+    "serverless-http": "^3.2.0"
   }
 }

@@ -57,7 +57,6 @@ typings/
 .yarn-integrity
 
 # dotenv environment variables file
-.env
 
 # next.js build output
 .next
@@ -83,3 +82,4 @@ public
 
 # TernJS port file
 .tern-port
+config.bat
